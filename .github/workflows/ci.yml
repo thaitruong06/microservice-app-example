@@ -1,0 +1,20 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  ci:
+    uses: thaitruong06/NT548-config-repo/.github/workflows/service-ci.yml@main
+    with:
+      service: todos-api          # tên bạn sẽ nhập vào Portal (chữ thường, số, dấu '-')
+      context: ./todos-api        # trỏ vào thư mục service muốn build
+      port: 8082
+      health_path: /healthz
+    secrets:
+      CONFIG_REPO_TOKEN: ${{ secrets.CONFIG_REPO_TOKEN }}
